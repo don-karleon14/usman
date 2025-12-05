@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космическое Портфолио | Усман</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- ВИДЕО-ФОН -->
+    <div class="video-hero">
+        <video autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/video/2023/03/19/160759-807923603_large.mp4" type="video/mp4">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-orbital-space-flight-43567-large.mp4" type="video/mp4">
+            <!-- Запасной вариант -->
+            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Космический фон">
+        </video>
+    </div>
+    
+    <!-- ГРАДИЕНТНЫЙ ОВЕРЛЕЙ -->
+    <div class="gradient-overlay"></div>
+    
+    <!-- АНИМИРОВАННЫЕ ЧАСТИЦЫ -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- СВЕТЯЩИЕСЯ ЛУЧИ -->
+    <div class="light-rays">
+        <div class="ray" style="--delay: 0s;"></div>
+        <div class="ray" style="--delay: 1s; transform: rotate(45deg);"></div>
+        <div class="ray" style="--delay: 2s; transform: rotate(90deg);"></div>
+        <div class="ray" style="--delay: 3s; transform: rotate(135deg);"></div>
+    </div>
+    
+    <!-- КНОПКА НАВЕРХ -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <div class="container">
+        <!-- НЕОНОВЫЙ ЗАГОЛОВОК -->
+        <header class="neon-header">
+            <div class="neon-text" data-text="USMAN SPACE">USMAN SPACE</div>
+            <div class="neon-subtitle">Ведущий разработчик космических технологий</div>
+        </header>
+
+        <!-- КОСМИЧЕСКАЯ НАВИГАЦИЯ -->
+        <nav class="cosmic-nav">
+            <div class="cosmic-nav-item">
+                <div class="nav-orb active" data-target="skills">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="nav-label">Навыки</div>
+            </div>
+            <div class="cosmic-nav-item">
+                <div class="nav-orb" data-target="projects">
+                    <i class="fas fa-satellite"></i>
+                </div>
+                <div class="nav-label">Проекты</div>
+            </div>
+            <div class="cosmic-nav-item">
+                <div class="nav-orb" data-target="about">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+                <div class="nav-label">Обо мне</div>
+            </div>
+            <div class="cosmic-nav-item">
+                <div class="nav-orb" data-target="contact">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="nav-label">Контакты</div>
+            </div>
+        </nav>
+
+        <!-- КОСМИЧЕСКИЙ СЛАЙДЕР -->
+        <section id="projects" class="cosmic-slider">
+            <div class="slider-track">
+                <!-- Слайд 1 -->
+                <div class="slider-slide active">
+                    <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Космический проект" class="slide-bg">
+                    <div class="slide-content">
+                        <h2 class="slide-title">СИСТЕМА КОСМИЧЕСКОЙ НАВИГАЦИИ</h2>
+                        <p class="slide-desc">
+                            Разработка AI-системы навигации для межпланетных перелетов. 
+                            Использование квантовых вычислений для точного позиционирования 
+                            в открытом космосе. Совместный проект с NASA и SpaceX.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Слайд 2 -->
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Истребители" class="slide-bg">
+                    <div class="slide-content">
+                        <h2 class="slide-title">СИСТЕМА УПРАВЛЕНИЯ ИСТРЕБИТЕЛЯМИ</h2>
+                        <p class="slide-desc">
+                            Создание нейросетевой системы управления истребителями 6-го поколения.
+                            Реальное время обработки данных, автоматическое принятие решений, 
+                            интеграция с системами ПВО.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Слайд 3 -->
+                <div class="slider-slide">
+                    <img src="https://images.unsplash.com/photo-1518365050014-70fe7232897f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                         alt="Технологии" class="slide-bg">
+                    <div class="slide-content">
+                        <h2 class="slide-title">КВАНТОВЫЙ ИНТЕРНЕТ</h2>
+                        <p class="slide-desc">
+                            Проектирование защищенной квантовой сети связи для военных и космических нужд.
+                            Полная защита от перехвата информации, мгновенная передача данных 
+                            на любые расстояния.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-nav">
+                <div class="slider-dot active" data-slide="0"></div>
+                <div class="slider-dot" data-slide="1"></div>
+                <div class="slider-dot" data-slide="2"></div>
+            </div>
+        </section>
+
+        <!-- НАВЫКИ -->
+        <section id="skills" class="skills-section">
+            <h2 style="text-align: center; font-size: 3rem; margin: 4rem 0 2rem; color: var(--neon-blue);">
+                <i class="fas fa-cogs"></i> ТЕХНОЛОГИИ
+            </h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-brain skill-icon"></i>
+                    <h3>Искусственный Интеллект</h3>
+                    <p>TensorFlow, PyTorch, нейронные сети, компьютерное зрение, обработка естественного языка</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-rocket skill-icon"></i>
+                    <h3>Космические Технологии</h3>
+                    <p>Системы навигации, телеметрия, анализ космических данных, орбитальная механика</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-shield-alt skill-icon"></i>
+                    <h3>Кибербезопасность</h3>
+                    <p>Криптография, защита сетей, анализ угроз, пентестинг, блокчейн технологии</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-code skill-icon"></i>
+                    <h3>Разработка ПО</h3>
+                    <p>Python, C++, JavaScript, React, Node.js, микросервисы, облачные вычисления</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОБО МНЕ -->
+        <section id="about" style="margin: 6rem 0;">
+            <div style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 4rem; border-radius: 20px; border: 1px solid rgba(0, 243, 255, 0.2);">
+                <h2 style="font-size: 3rem; color: var(--neon-blue); margin-bottom: 2rem;">
+                    <i class="fas fa-user-astronaut"></i> ОБО МНЕ
+                </h2>
+                <div style="display: flex; gap: 4rem; align-items: center;">
+                    <div style="flex: 1;">
+                        <div style="width: 300px; height: 300px; border-radius: 50%; overflow: hidden; border: 3px solid var(--neon-blue); box-shadow: 0 0 30px var(--neon-blue);">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2SYT1pHXXRdorhi1s298cu0oc0rxiKHoGRA&s" 
+                                 alt="Усман" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div style="flex: 2;">
+                        <p style="font-size: 1.3rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.9);">
+                            <strong>Привет, я Усман</strong> - ведущий разработчик в области космических технологий и искусственного интеллекта.
+                            Специализируюсь на создании систем для освоения космоса и защиты национальной безопасности.
+                        </p>
+                        <p style="font-size: 1.3rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9);">
+                            Мои проекты включают системы навигации для космических кораблей, AI для управления истребителями,
+                            и защищенные квантовые сети связи. Работаю с NASA, SpaceX и Министерством обороны.
+                        </p>
+                        
+                        <div style="display: flex; gap: 1.5rem; margin-top: 3rem;">
+                            <button class="contact-btn" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple)); border: none; border-radius: 10px; color: white; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-paper-plane"></i> Связаться
+                            </button>
+                            <button class="contact-btn" style="padding: 1.2rem 2.5rem; font-size: 1.1rem; background: transparent; border: 2px solid var(--neon-blue); border-radius: 10px; color: var(--neon-blue); cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-download"></i> Резюме
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КОНТАКТЫ -->
+        <section id="contact" style="margin: 6rem 0;">
+            <h2 style="text-align: center; font-size: 3rem; color: var(--neon-blue); margin-bottom: 3rem;">
+                <i class="fas fa-comments"></i> КОНТАКТЫ
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;">
+                <div>
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 3rem; border-radius: 20px; border: 1px solid rgba(0, 243, 255, 0.2);">
+                        <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--neon-blue);">Свяжитесь со мной</h3>
+                        
+                        <div style="margin-bottom: 2rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 10px; transition: all 0.3s ease; cursor: pointer;">
+                                <i class="fas fa-envelope" style="color: var(--neon-blue); font-size: 1.5rem;"></i>
+                                <div>
+                                    <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">Email</div>
+                                    <div style="font-size: 1.1rem;">gumadankankretnikov@gmail.com</div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 10px; transition: all 0.3s ease; cursor: pointer;">
+                                <i class="fas fa-phone" style="color: var(--neon-blue); font-size: 1.5rem;"></i>
+                                <div>
+                                    <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">Телефон</div>
+                                    <div style="font-size: 1.1rem;">+7 922 636 27 44</div>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 10px; transition: all 0.3s ease; cursor: pointer;">
+                                <i class="fab fa-github" style="color: var(--neon-blue); font-size: 1.5rem;"></i>
+                                <div>
+                                    <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6);">GitHub</div>
+                                    <div style="font-size: 1.1rem;">github.com/Usmantarzan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 3rem; border-radius: 20px; border: 1px solid rgba(0, 243, 255, 0.2);">
+                        <h3 style="font-size: 2rem; margin-bottom: 2rem; color: var(--neon-blue);">Напишите мне</h3>
+                        
+                        <form id="contactForm">
+                            <div style="margin-bottom: 1.5rem;">
+                                <input type="text" placeholder="Ваше имя" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 10px; color: white; font-size: 1rem; transition: all 0.3s ease;">
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <input type="email" placeholder="Ваш email" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 10px; color: white; font-size: 1rem; transition: all 0.3s ease;">
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <textarea placeholder="Ваше сообщение..." rows="5" style="width: 100%; padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 10px; color: white; font-size: 1rem; resize: vertical; transition: all 0.3s ease;"></textarea>
+                            </div>
+                            
+                            <button type="submit" style="width: 100%; padding: 1.2rem; background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple)); border: none; border-radius: 10px; color: white; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease;">
+                                <i class="fas fa-paper-plane"></i> Отправить сообщение
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФУТЕР -->
+        <footer class="cosmic-footer">
+            <div class="footer-glow" style="font-size: 1.2rem; margin-bottom: 1rem;">
+                <i class="fas fa-rocket"></i> USMAN SPACE TECHNOLOGIES
+            </div>
+            <div style="color: rgba(255, 255, 255, 0.6);">
+                © 2024 Все права защищены. Сайт создан с использованием передовых технологий
+            </div>
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem;">
+                <a href="#" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: all 0.3s ease;">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="#" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: all 0.3s ease;">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="#" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: all 0.3s ease;">
+                    <i class="fab fa-twitter"></i> Twitter
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // СЛАЙДЕР
+        const sliderTrack = document.querySelector('.slider-track');
+        const slides = document.querySelectorAll('.slider-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+            
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // КНОПКИ СЛАЙДЕРА
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => goToSlide(index));
+        });
+
+        // АВТОПРОКРУТКА
+        slideInterval = setInterval(nextSlide, 5000);
+
+        // НАВИГАЦИЯ
+        const navOrbs = document.querySelectorAll('.nav-orb');
+        navOrbs.forEach(orb => {
+            orb.addEventListener('click', function() {
+                const target = this.dataset.target;
+                const targetSection = document.getElementById(target);
+                
+                navOrbs.forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // ЧАСТИЦЫ
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.width = `${Math.random() * 3 + 1}px`;
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                particle.style.setProperty('--tx', `${Math.random() * 100 - 50}px`);
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // КНОПКА НАВЕРХ
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ПАРАЛЛАКС ЭФФЕКТ
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const video = document.querySelector('.video-hero video');
+            const gradient = document.querySelector('.gradient-overlay');
+            
+            if (video) {
+                video.style.transform = `translateY(${scrolled * 0.3}px) scale(${1 + scrolled * 0.0001})`;
+            }
+            
+            if (gradient) {
+                gradient.style.opacity = 0.7 + scrolled * 0.0005;
+            }
+        });
+
+        // ФОРМА
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Отправлено!';
+                submitBtn.style.background = 'linear-gradient(45deg, #2ecc71, #27ae60)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = 'linear-gradient(45deg, var(--neon-blue), var(--neon-purple))';
+                    this.reset();
+                    
+                    // Создаем эффект уведомления
+                    const notification = document.createElement('div');
+                    notification.innerHTML = 'Сообщение успешно отправлено!';
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(45deg, #2ecc71, #27ae60);
+                        color: white;
+                        padding: 1rem 2rem;
+                        border-radius: 10px;
+                        z-index: 1000;
+                        animation: slideIn 0.3s ease;
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOut 0.3s ease';
+                        setTimeout(() => notification.remove(), 300);
+                    }, 3000);
+                }, 1500);
+            }, 2000);
+        });
+
+        // СТИЛИ ДЛЯ АНИМАЦИЙ УВЕДОМЛЕНИЙ
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            updateSlider();
+            
+            // ЭФФЕКТ ПРИ НАВЕДЕНИИ НА КНОПКИ
+            document.querySelectorAll('.contact-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0, 243, 255, 0.3)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // ЭФФЕКТ ДЛЯ КОНТАКТНЫХ ЭЛЕМЕНТОВ
+            document.querySelectorAll('#contact > div > div > div > div').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(10px)';
+                    this.style.background = 'rgba(0, 243, 255, 0.1)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.background = 'rgba(255, 255, 255, 0.03)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

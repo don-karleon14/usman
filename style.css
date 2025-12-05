@@ -1,0 +1,624 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --accent-color: #e74c3c;
+    --dark-color: #0a0e17;
+    --neon-blue: #00f3ff;
+    --neon-purple: #b967ff;
+}
+
+body {
+    font-family: 'Segoe UI', 'Orbitron', sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--dark-color);
+}
+
+/* ========== ВИДЕО-ФОН КОСМИЧЕСКИЙ ========== */
+.video-hero {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) contrast(1.2) saturate(1.5);
+    animation: videoPulse 20s infinite alternate;
+}
+
+@keyframes videoPulse {
+    0% { filter: brightness(0.7) contrast(1.2) saturate(1.5); }
+    100% { filter: brightness(0.8) contrast(1.3) saturate(1.8); }
+}
+
+/* ГРАДИЕНТНЫЕ СЛОИ ПОВЕРХ ВИДЕО */
+.gradient-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(231, 76, 60, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(10, 14, 23, 0.9), rgba(10, 14, 23, 0.7));
+    z-index: -1;
+}
+
+/* АНИМИРОВАННЫЕ ЧАСТИЦЫ */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(var(--tx, 0));
+        opacity: 0;
+    }
+}
+
+/* СВЕТЯЩИЕСЯ ЛУЧИ */
+.light-rays {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.ray {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--neon-blue), transparent);
+    animation: rayRotate 20s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes rayRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(0px);
+    transition: backdrop-filter 0.5s;
+}
+
+.container:hover {
+    backdrop-filter: blur(10px);
+}
+
+/* ========== НЕОНОВОЕ ЛОГО ========== */
+.neon-header {
+    text-align: center;
+    margin: 5rem 0 3rem;
+    position: relative;
+}
+
+.neon-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 5rem;
+    font-weight: 900;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    text-shadow: 
+        0 0 10px var(--neon-blue),
+        0 0 20px var(--neon-blue),
+        0 0 40px var(--neon-blue),
+        0 0 80px var(--neon-blue);
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: neonPulse 2s ease-in-out infinite alternate;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes neonPulse {
+    0% {
+        text-shadow: 
+            0 0 10px var(--neon-blue),
+            0 0 20px var(--neon-blue),
+            0 0 40px var(--neon-blue);
+    }
+    100% {
+        text-shadow: 
+            0 0 15px var(--neon-blue),
+            0 0 30px var(--neon-blue),
+            0 0 60px var(--neon-blue),
+            0 0 100px var(--neon-blue);
+    }
+}
+
+.neon-text:hover {
+    transform: scale(1.05) skewX(-2deg);
+    letter-spacing: 12px;
+    animation: neonPulse 0.5s ease-in-out infinite alternate;
+}
+
+.neon-subtitle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 1rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    animation: subtitleFloat 3s ease-in-out infinite;
+}
+
+@keyframes subtitleFloat {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* ========== КОСМИЧЕСКОЕ МЕНЮ ========== */
+.cosmic-nav {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 4rem 0;
+    perspective: 1000px;
+}
+
+.cosmic-nav-item {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.nav-orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--neon-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.3),
+        inset 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+.nav-orb::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple), var(--neon-blue));
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.nav-orb:hover::before {
+    opacity: 1;
+    animation: orbRotate 2s linear infinite;
+}
+
+@keyframes orbRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.nav-orb:hover {
+    transform: translateY(-20px) scale(1.2) rotateY(180deg);
+    box-shadow: 
+        0 0 40px var(--neon-blue),
+        0 0 80px var(--neon-blue),
+        inset 0 0 20px var(--neon-blue);
+}
+
+.nav-orb.active {
+    background: rgba(0, 243, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.nav-label {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--neon-blue);
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.cosmic-nav-item:hover .nav-label {
+    opacity: 1;
+}
+
+/* ========== СЛАЙДЕР В КОСМИЧЕСКОМ СТИЛЕ ========== */
+.cosmic-slider {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    margin: 4rem 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 
+        0 0 50px rgba(0, 243, 255, 0.2),
+        0 0 100px rgba(0, 243, 255, 0.1);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.slider-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.slider-slide {
+    width: 33.333%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    transition: transform 10s linear;
+}
+
+.slider-slide.active .slide-bg {
+    transform: scale(1.1);
+}
+
+.slide-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 4rem;
+    background: linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.8),
+        rgba(10, 14, 23, 0.6)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.slide-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 20px var(--neon-blue);
+    transform: translateX(-100px);
+    opacity: 0;
+    transition: all 0.8s ease 0.2s;
+}
+
+.slider-slide.active .slide-title {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.slide-desc {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.9);
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 0.8s ease 0.4s;
+}
+
+.slider-slide.active .slide-desc {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* СЛАЙДЕР КНОПКИ */
+.slider-nav {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    z-index: 10;
+}
+
+.slider-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--neon-blue);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.slider-dot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--neon-blue);
+    transition: left 0.3s ease;
+}
+
+.slider-dot.active {
+    background: var(--neon-blue);
+    box-shadow: 0 0 20px var(--neon-blue);
+    transform: scale(1.2);
+}
+
+.slider-dot.active::before {
+    left: 0;
+}
+
+.slider-dot:hover::before {
+    left: 0;
+}
+
+/* ========== КАРТОЧКИ НАВЫКОВ ========== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+}
+
+.skill-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+    transition: left 0.7s ease;
+}
+
+.skill-card:hover::before {
+    left: 100%;
+}
+
+.skill-card:hover {
+    transform: translateY(-20px) rotateX(10deg);
+    border-color: var(--neon-blue);
+    box-shadow: 
+        0 10px 30px rgba(0, 243, 255, 0.2),
+        0 0 50px rgba(0, 243, 255, 0.1);
+}
+
+.skill-icon {
+    font-size: 3.5rem;
+    color: var(--neon-blue);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    text-shadow: 0 0 20px var(--neon-blue);
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+    transform: scale(1.2) rotate(15deg);
+    text-shadow: 0 0 30px var(--neon-blue);
+}
+
+.skill-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.skill-card p {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+/* ========== ФУТЕР ========== */
+.cosmic-footer {
+    text-align: center;
+    padding: 4rem 0;
+    margin-top: 4rem;
+    border-top: 1px solid rgba(0, 243, 255, 0.2);
+    position: relative;
+}
+
+.footer-glow {
+    animation: footerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    0% { text-shadow: 0 0 10px var(--neon-blue); }
+    100% { text-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue); }
+}
+
+.scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 243, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.scroll-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-top:hover {
+    background: rgba(0, 243, 255, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 1024px) {
+    .neon-text {
+        font-size: 3.5rem;
+        letter-spacing: 6px;
+    }
+    
+    .cosmic-slider {
+        height: 500px;
+    }
+    
+    .slide-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .neon-text {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+    
+    .cosmic-nav {
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    .nav-orb {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+    }
+    
+    .cosmic-slider {
+        height: 400px;
+    }
+    
+    .slide-content {
+        padding: 2rem;
+    }
+    
+    .slide-title {
+        font-size: 2rem;
+    }
+    
+    .slide-desc {
+        font-size: 1rem;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .neon-text {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+    
+    .neon-subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+    
+    .cosmic-slider {
+        height: 300px;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+}
